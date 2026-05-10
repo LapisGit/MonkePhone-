@@ -1,4 +1,5 @@
-﻿using GorillaTagScripts.VirtualStumpCustomMaps;
+﻿using GorillaLibrary.Utilities;
+using GorillaTagScripts.VirtualStumpCustomMaps;
 using Modio.Mods;
 using MonkePhone.Behaviours.UI;
 using MonkePhone.Extensions;
@@ -167,11 +168,11 @@ namespace MonkePhone.Behaviours.Apps
                     UnityLayer.NoMirror.ToString()
                 );
 
-                var supportiveRigs = GorillaParent.instance.vrrigs.Where(rig => rig.Creator != null && !rig.Creator.IsLocal && Camera.PointInCameraView(rig.tagSound.transform.position, true, UnityLayer.GorillaTagCollider, supportiveLayerMask));
+                var supportiveRigs = RigUtility.Rigs.Values.Where(rig => rig.Creator != null && !rig.Creator.IsLocal && Camera.PointInCameraView(rig.Rig.tagSound.transform.position, true, UnityLayer.GorillaTagCollider, supportiveLayerMask));
 
                 bool localInView = Camera.PointInCameraView(GorillaLocomotion.GTPlayer.Instance.headCollider.transform.position);
 
-                _finalContents += supportiveRigs.Any() ? $"{(localInView ? "with" : "of")} {supportiveRigs.Select(rig => rig.Creator.GetName(rig)).ListElements()}{(Configuration.RevealMap.Value ? $" in {currentMap}" : "")}" : (Configuration.RevealMap.Value ? $"in {currentMap}" : "");
+                _finalContents += supportiveRigs.Any() ? $"{(localInView ? "with" : "of")} {supportiveRigs.Select(rig => rig.Creator.GetName(rig.Rig)).ListElements()}{(Configuration.RevealMap.Value ? $" in {currentMap}" : "")}" : (Configuration.RevealMap.Value ? $"in {currentMap}" : "");
             }
             else
             {

@@ -62,6 +62,9 @@
 		<Reference Include="Fusion.Runtime">
 		  <HintPath>$(GameAssemblyPath)\Fusion.Runtime.dll</HintPath>
 		</Reference>
+		<Reference Include="GorillaLibrary">
+		  <HintPath>..\..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\BepInEx\plugins\GorillaLibrary\GorillaLibrary.dll</HintPath>
+		</Reference>
 		<Reference Include="Modio">
 		  <HintPath>$(GameAssemblyPath)\Modio.dll</HintPath>
 		</Reference>

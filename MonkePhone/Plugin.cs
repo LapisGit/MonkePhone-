@@ -9,6 +9,7 @@ using UnityEngine;
 namespace MonkePhone
 {
     [BepInPlugin(Constants.GUID, Constants.Name, Constants.Version)]
+    [BepInDependency("dev.gorillalibrary")]
     public class Plugin : BaseUnityPlugin
     {
         public void Awake()
