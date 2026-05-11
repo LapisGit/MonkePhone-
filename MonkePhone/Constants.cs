@@ -20,7 +20,7 @@ namespace MonkePhone
         /// <summary>
         /// The version of the plugin (formatted into <see cref="System.Version"/>)
         /// </summary>
-        public const string Version = "1.0.8";
+        public const string Version = "1.0.9";
 
         // Assets
 
